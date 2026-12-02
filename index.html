@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장애연 AX 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a person's work, shown to a hiring team: calm, exact, confident
+   IDEA   a printed star chart: each project is a star, the career path is the constellation (from her own Starlight Journey)
+   PICTURE one large star map in the hero, time across, kind of work down; stars link to the projects below
+   COLOUR ultramarine sky field, white paper, star gold accent; night theme = same chart after dark
+   TYPE   IBM Plex Sans KR 700 for titles, 400/500 for text
+   LAYOUT laptop: name + statement over a full-width star map; phone: map turns into a vertical star path */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f24);--ink:light-dark(#14163a,#e8eaff);--mut:light-dark(#4b5072,#aab0d8);--ult:light-dark(#2233c9,#9aa6ff);--sky:light-dark(#1d2bb3,#0a0d2c);--gold:#ffc83d;--rule:light-dark(#d9dcef,#2a2f5a);--tint:light-dark(#f1f3ff,#141838)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--ult)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;color:var(--ink);max-width:22em}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sky{background:var(--sky);color:#fff}
+.sky a{color:#fff}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:700;letter-spacing:-.03em}
+.hero .lead{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin-top:10px;max-width:24em;line-height:1.35}
+.hero .sub{margin-top:10px;color:rgba(255,255,255,.82)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.contact{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:flex-end}
+.contact a,.contact span{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}
+.contact a:hover,.contact a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.contact .go{background:var(--gold);border-color:var(--gold);color:#14163a;font-weight:600}
+.contact .go:hover,.contact .go:focus-visible{background:#ffd76b}
+.fig{position:relative;min-height:340px;height:380px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:14px "IBM Plex Sans KR",sans-serif;fill:#fff;paint-order:stroke;stroke:var(--sky);stroke-width:4px}
+.fig .lane{fill:rgba(255,255,255,.66);font-size:13px}
+.fig .yr{fill:rgba(255,255,255,.7);font-size:13px}
+.fig .dt{fill:rgba(255,255,255,.66);font-size:13px}
+.fig .st{cursor:pointer;outline:none}
+.fig .st:hover path,.fig .st:focus-visible path{fill:#fff}
+.fig .st:focus-visible circle.hit{stroke:#fff;stroke-width:1.5}
+.glow{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}html{scroll-behavior:auto}}
+.cap{margin-top:14px;font-size:14px;color:rgba(255,255,255,.8);max-width:62em}
+nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:4px 22px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:52px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--ult);outline:none}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--ink)}
+.how div{padding:18px 20px 0 0}
+.how div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.how b{display:block;font-size:20px;color:var(--ult);margin-bottom:6px}
+.how p{color:var(--ink)}
+.how small{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+.meta{margin-top:12px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;margin-top:28px;align-items:start}
+.feat .txt p+p{margin-top:14px}
+.flow{position:relative;background:var(--tint);border-radius:14px;padding:26px 24px 22px}
+.flow ol{list-style:none;margin:0;padding:0;position:relative}
+.flow ol::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;border-left:2px dashed var(--ult);opacity:.5}
+.flow li{position:relative;padding:0 0 20px 50px}
+.flow li:last-child{padding-bottom:6px}
+.flow li svg{position:absolute;left:0;top:0;width:32px;height:32px}
+.flow li b{display:block;font-size:17px}
+.flow li p{color:var(--mut);font-size:15px}
+.mine{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--gold);color:#14163a;font-size:13px;font-weight:600;vertical-align:2px}
+.loop{margin-top:6px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--mut)}
+.flow .note{margin-top:12px;font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:10px 14px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600}
+td small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:4px}
+.learn{margin-top:22px;padding-left:18px;border-left:3px solid var(--gold);max-width:62em}
+.btn{display:inline-flex;align-items:center;min-height:46px;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--ult);color:var(--bg);text-decoration:none;font-weight:600}
+.btn:hover,.btn:focus-visible{filter:brightness(1.12);outline:2px solid var(--gold);outline-offset:2px}
+.alt{background:var(--tint)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px}
+.more div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.more b{display:block}
+.more span{display:block;font-size:14px;color:var(--mut);white-space:nowrap}
+.more p{margin-top:4px;font-size:15px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:20px;padding:0;list-style:none}
+.proof li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.proof a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.proof p{font-size:14px;color:var(--mut);margin-top:2px}
+.foot h2{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:24px}
+.facts h3{color:var(--gold);font-size:16px;margin-bottom:8px}
+.facts p{color:rgba(255,255,255,.9);font-size:15px}
+.facts p+p{margin-top:6px}
+.sign{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;color:rgba(255,255,255,.75)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.contact{justify-content:flex-start}.feat{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how div:nth-child(3){padding-left:0;border-left:0}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.how,.more,.proof,.facts{grid-template-columns:minmax(0,1fr)}.how div,.how div+div{padding:16px 0 0;border-left:0}.how div+div{border-top:1px solid var(--rule);margin-top:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--ult)}.stack td:first-child::before{display:none}.contact a,.contact span{font-size:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band sky hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>장애연</h1>
+        <p class="lead">현장의 사람과 일을 진단해, AI가 들어갈 자리를 설계합니다.</p>
+        <p class="sub">(주)넥스트젠AI B. AX 컨설턴트형 지원 포트폴리오 · 서울대학교 산업인력개발학과</p>
+      </div>
+      <div class="contact">
+        <span>wkddodus7777@naver.com</span>
+        <span>010-3674-0690</span>
+        <a href="https://www.linkedin.com/in/%EC%95%A0%EC%97%B0-%EC%9E%A5-49a030378/">LinkedIn</a>
+        <a class="go" href="https://starlight-journey-system.vercel.app/">Starlight Journey 서비스</a>
+      </div>
+    </div>
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="2024년부터 2026년까지의 프로젝트를 일의 성격별로 배치한 별자리 지도"></svg></div>
+    <p class="cap">별 하나가 프로젝트 하나이고, 별을 잇는 선은 제가 지나온 순서입니다. 가장 밝은 별이 AI 진로상담 플랫폼 Starlight Journey이며, 별을 누르면 해당 설명으로 이동합니다.</p>
+  </div>
+</header>
+
+<nav aria-label="섹션"><div class="wrap">
+  <a href="#how">일하는 방식</a><a href="#starlight">Starlight Journey</a><a href="#cases">문제 구조화 사례</a><a href="#more">그 밖의 경험</a><a href="#proof">자료</a><a href="#info">지원 정보</a>
+</div></nav>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>진단에서 검증까지, AX 컨설팅의 한 사이클을 작은 규모로 먼저 해 봤습니다</h2>
+  <div class="how">
+    <div><b>진단</b><p>인터뷰와 요구조사로 현장이 실제로 막히는 지점을 찾습니다.</p><small>서울아산병원 인사 관계자 인터뷰, 대학생 진로요구 조사</small></div>
+    <div><b>구조화</b><p>흩어진 말과 자료를 분석할 수 있는 형태로 바꿉니다.</p><small>TF-IDF·PEST 분석, 노사갈등 사회적 비용 추산 프레임워크</small></div>
+    <div><b>설계</b><p>현장의 지식을 사람이 따라갈 수 있는 흐름과 시스템으로 옮깁니다.</p><small>SCCT 상담 모듈, RAG 기반 정보 제공 방식</small></div>
+    <div><b>실행·검증</b><p>일정과 인력 리스크를 먼저 짚고, 결과로 확인합니다.</p><small>새터 공연 프로세스 재설계, 삼성카드 기업탐방</small></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="starlight"><div class="wrap">
+  <h2>Starlight Journey: 진로상담 이론을 AI 상담 흐름으로 옮겼습니다</h2>
+  <p class="meta">서울대학교 TECHA LAB(산업인력개발학과 김동호 교수 연구실) 학부연구생 · 2025.07 ~ 2025.08 · 팀 프로젝트, 기여도 15%</p>
+  <div class="feat">
+    <div class="txt">
+      <p><b>커리어 별자리 여정 Starlight Journey</b>는 대학생이 '나만의 커리어 별자리'를 찾아가도록 돕는 웹 기반 AI 진로상담 서비스입니다. 연구명은 「대학생을 위한 형성적 진로 지원 시스템: RAG 기반 생성형 AI 개발 및 효과 분석」입니다.</p>
+      <p>출발점은 하나의 질문이었습니다. 일반적인 AI 챗봇 상담이 학생의 실제 행동 변화로 이어지려면 무엇이 필요한가. 답을 찾기 위해 학생이 상담에서 막히는 지점을 먼저 조사했고, 근거 있는 정보를 그때그때 찾아 주는 RAG와 행동을 이끌어 내는 진로상담 이론(SCCT)을 결합하는 방향으로 설계가 진행됐습니다.</p>
+      <p>저는 설계 단계에서 <b>RAG 기술현황 조사, SCCT 진로상담 모듈 구성, 프로토타입 개발 사업체 조사</b>를 맡았습니다. 설계안은 신규·기존 내담자 접속과 데이터 활용 동의 절차를 갖춘 웹 서비스로 구현·배포되었습니다.</p>
+      <a class="btn" href="https://starlight-journey-system.vercel.app/">서비스 열어 보기</a>
+    </div>
+    <div class="flow" aria-label="Starlight Journey 상담 흐름 개념도">
+      <ol>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--bg)" stroke="var(--ult)" stroke-width="2"/><path d="M16 7Q16 16 25 16Q16 16 16 25Q16 16 7 16Q16 16 16 7Z" fill="var(--ult)"/></svg><b>접속</b><p>신규·기존 내담자로 나눠 들어오고, 연구와 서비스 개선을 위한 대화 데이터 활용에 동의합니다.</p></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--bg)" stroke="var(--ult)" stroke-width="2"/><path d="M16 5Q16 16 27 16Q16 16 16 27Q16 16 5 16Q16 16 16 5Z" fill="var(--gold)"/></svg><b>상담 흐름<span class="mine">담당</span></b><p>SCCT(사회인지진로이론)를 상담 모듈에 적용해, 대화가 진로와 연결된 구체적 행동으로 이어지도록 구성합니다.</p></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--bg)" stroke="var(--ult)" stroke-width="2"/><path d="M16 5Q16 16 27 16Q16 16 16 27Q16 16 5 16Q16 16 16 5Z" fill="var(--gold)"/></svg><b>정보 결합<span class="mine">담당</span></b><p>RAG(검색 증강 생성)로 내담자에게 필요한 진로 정보를 검색해 답변에 결합하고, 실시간으로 제공합니다.</p></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--bg)" stroke="var(--ult)" stroke-width="2"/><path d="M16 7Q16 16 25 16Q16 16 16 25Q16 16 7 16Q16 16 16 7Z" fill="var(--ult)"/></svg><b>행동으로</b><p>상담이 끝나면 내담자는 자신의 진로와 연결된 다음 행동을 갖고 나갑니다.</p></li>
+      </ol>
+      <p class="loop">동의받은 상담 대화는 효과 분석 연구와 서비스 개선 데이터로 다시 쓰입니다.</p>
+      <p class="note">공개된 첫 화면과 연구 설계를 바탕으로 제가 정리한 개념도입니다.</p>
+    </div>
+  </div>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>단계</th><th>제가 한 일</th><th>AX 컨설팅으로 이어지는 점</th></tr></thead>
+      <tbody>
+        <tr><td>사용자 요구 진단</td><td>대학생 진로요구를 조사해 학생이 상담에서 실제로 필요로 하는 정보와 막히는 지점을 정리했습니다.</td><td>고객 인터뷰와 업무 분석으로 '어디에 AI를 넣을지' 정하기</td></tr>
+        <tr><td>RAG 기술현황 조사</td><td>RAG 기술 현황을 조사하고, 외부 진로 정보를 검색해 답변에 결합하는 구조를 정리했습니다.</td><td>시스템이 어떻게 연결되는지 아키텍처 이해</td></tr>
+        <tr><td>정보 제공 방식 설계</td><td>RAG 구조로 내담자에게 필요한 진로 정보를 실시간으로 찾아 제공하는 방식을 설계했습니다.</td><td>데이터 흐름 설계, 요구사항 정의</td></tr>
+        <tr><td>SCCT 진로모듈 구성</td><td>Bandura의 SCCT를 상담 모듈에 적용해 대화가 구체적 행동으로 이어지도록 흐름을 구성했습니다.</td><td>현업의 도메인 지식을 AI 프로세스로 번역</td></tr>
+        <tr><td>프로토타입 사업체 조사</td><td>프로토타입을 구현할 개발 사업체와 도구를 조사하고 비용과 효과를 비교해 선정 근거를 마련했습니다.</td><td>외부 개발 리소스 선정, 비용·일정 리스크 판단</td></tr>
+        <tr><td>웹 서비스로 구현</td><td>설계안이 접속·동의 절차를 갖춘 웹 서비스로 구현·배포되는 과정을 함께했습니다.</td><td>설계가 실제로 쓰이는 서비스가 되기까지의 과정 이해</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="learn"><b>배운 점.</b> 좋은 AI 서비스는 모델 성능보다 '사용자가 어디서 막히는가'를 먼저 정의할 때 나온다는 것을 배웠습니다. 진로상담 이론이라는 현장 지식을 AI 상담 흐름으로 옮긴 경험은, 고객사의 업무 노하우를 자동화 설계로 옮기는 AX 컨설팅의 출발점과 같다고 생각합니다.</p>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+  <h2>문제를 먼저 구조화하고, 그다음에 풀었습니다</h2>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>프로젝트</th><th>문제</th><th>제가 한 일</th><th>결과와 배운 점</th></tr></thead>
+      <tbody>
+        <tr><td>서울아산병원 HRD 교육훈련·평가체계 구축<small>PEOPLE LAB 학부연구생 · 2026.01~02 · 7인 팀, 기여도 20%</small></td><td>급격한 제도 변화에 대응해 교육훈련·평가체계 개편이 시급했습니다.</td><td>인사 관계자 인터뷰를 R 텍스트마이닝(TF-IDF)으로 분석해 교육 요구를 워드클라우드로 가시화하고, PEST로 거시환경을 진단했습니다. 분석 전에 KoELECTRA 임베딩, 토픽 모델, 키워드 네트워크 등 기법을 문헌으로 조사해 문제에 맞는 방법을 골랐습니다.</td><td>흩어진 정성적 의견을 교육 개선의 근거 데이터로 바꿨습니다.</td></tr>
+        <tr><td>IMPACS 사회가치연구원 산학협력<small>2026 하반기 · 팀 프로젝트</small></td><td>노사갈등의 사회적 비용을 무엇으로, 어떻게 셀 것인가.</td><td>생산 차질·공급망 영향·갈등 대응 자원·이직 및 재훈련 비용을 포함한 추산 프레임워크를 팀원과 설계하고, 관측 가능한 비용의 화폐화 기준과 중복 계산 방지 원칙을 정리했습니다.</td><td>GPI 보완 지표를 공통 항목과 한국 노동시장 특화 항목으로 나누고, GPI·SEEA 방법론 비교 발표자료를 만들었습니다.</td></tr>
+        <tr><td>새내기 새로배움터 공연 총괄<small>공연기획팀장 · 2025.12~2026.02 · 기여도 70%</small></td><td>약 80명이 한 무대에 서야 하는데 전원이 모일 연습 시간이 없었습니다.</td><td>팀별로 안무를 완성한 뒤 당일 합치는 방식으로 프로세스를 다시 설계했습니다. 큐시트·타임테이블·테크라이더를 직접 작성해 공유하고, 무대·음향·조명 업체와 현장 세팅을 미리 결정했습니다.</td><td>공연을 차질 없이 마쳤습니다. 조율은 모두의 요구를 다 들어주는 일이 아니라, 각자 지킬 수 있는 기준과 문서를 만드는 일임을 배웠습니다.</td></tr>
+        <tr><td>삼성카드 HR팀 기업탐방 기획<small>학생회장 · 2025.04 · 21명, 기여도 40%</small></td><td>학과 전공진입 학생이 한 자릿수에 머물렀습니다.</td><td>교수진·삼성카드 HR팀과 세 차례 회의로 프로그램을 설계하고, 모집·명단 관리·현장 인솔을 맡았습니다.</td><td>이후 전공진입 인원이 약 20명으로 늘었습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band alt" id="more"><div class="wrap">
+  <h2>그 밖의 경험</h2>
+  <div class="more">
+    <div><b>삼성인력개발원 HRD 교육과정 운영 지원</b><span>2026.01 ~ 02 · 기여도 10%</span><p>팀장급 리더십 교육 4개 차수를 지원하며 참석자 체크리스트를 이중 검증해 운영 이슈 0건. 교육 직후 수집 폼을 연동해 만족도를 바로 통계표로 시각화했습니다.</p></div>
+    <div><b>한국금융인재개발원 교육지원단 서포터즈 1기</b><span>2026.08 ~ 현재</span><p>생성형 AI 초안을 미리캔버스 수업 자료로 재구성해 초등학생 기후금융 교안을 만들고, 카훗 퀴즈와 시각장애 학생이 함께 참여하는 활동을 기획했습니다.</p></div>
+    <div><b>SNU QUILL 영자신문동아리 Strategy / 아트 디렉터</b><span>2026.03 ~</span><p>InDesign 공동 계정 도입으로 팀 작업 환경을 개선하고, 주 1~2회 숏폼으로 천 단위 조회수를 만 회 이상으로 높여 실제 가입 문의로 연결했습니다.</p></div>
+    <div><b>IMPACS 베어베터 산학협력</b><span>2026 하반기</span><p>온라인 스토어 리뷰를 분류해 구매 경로와 계기를 분석하고, 대학생 소비자 심층 인터뷰 2건을 진행했습니다.</p></div>
+    <div><b>데이터 분석 과제 2건</b><span>2026.03 ~ 06</span><p>반도체 기업 3사 지표 대시보드(주가 변동 '이벤트'를 정의해 지표 설명력 검증), AHRD 컨퍼런스 주제 TF-IDF 트렌드 분석(우수 과제로 별도 발표).</p></div>
+    <div><b>오스트리아 직업훈련기관 글로벌 리서치</b><span>2025.06 ~ 07 · 기여도 80%</span><p>ÖIBF 직업훈련연구소, 비엔나 교육부 등 현지 기관을 섭외하고 영어 인터뷰를 수행해 결과보고서를 작성했습니다.</p></div>
+    <div><b>오픈랩 · HRD 현직자 인터뷰 기획</b><span>2024.12 ~ 2025.11 · 학생회장</span><p>사전 요구조사부터 예산·리스크 관리까지 총괄하고, 4개 분야 현직자 인터뷰를 섭외부터 편집까지 맡아 학과 채널로 배포했습니다(기여도 60%).</p></div>
+    <div><b>KOICA HRD 기관 실태조사</b><span>2024.03 ~ 06 · 3인 팀</span><p>KOICA 인사교육팀 인터뷰를 진행하고 채용·교육 체계 최종 보고서를 작성했습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="proof"><div class="wrap">
+  <h2>직접 확인할 수 있는 자료</h2>
+  <ul class="proof">
+    <li><a href="https://starlight-journey-system.vercel.app/">Starlight Journey</a><p>배포된 AI 진로상담 서비스</p></li>
+    <li><a href="https://drive.google.com/file/d/1fbsZUcQDqsfjvdZmBegZHuyZVH-Zr6b4/view?usp=drive_link">CATCH-UP AX 직무 역량 검사</a><p>AX 직무 역량 검사 자료</p></li>
+    <li><a href="https://drive.google.com/drive/folders/1wwB1oMorcKRKCPlwm2LYpOCGvZCxHJdU?usp=drive_link">새터 공연 총괄 자료</a><p>큐시트, 타임테이블, 운영 문서</p></li>
+    <li><a href="https://drive.google.com/drive/folders/1GQbUNSaofD5YungL1G8NfbTsZO29PWFm">오스트리아 탐방 보고서</a><p>계획서와 결과보고서</p></li>
+    <li><a href="https://photos.app.goo.gl/vp3GWrqV5EnAJTPH8">삼성카드 기업탐방 사진</a><p>21명 규모 현장 기록</p></li>
+    <li><a href="https://photos.app.goo.gl/CszCutDd4RkbXPiz8">삼성인력개발원 운영 사진</a><p>리더십 교육 운영 현장</p></li>
+    <li><a href="https://www.instagram.com/p/DMRi5wRztV4/">현직자 인터뷰 영상 1편</a><p>학과 공식 채널 게시</p></li>
+    <li><a href="https://www.instagram.com/p/DJgJgdQziQQ/">현직자 인터뷰 영상 2편</a><p>학과 공식 채널 게시</p></li>
+    <li><a href="https://chanlee.snu.ac.kr/">PEOPLE LAB</a><p>서울아산병원·삼성인력개발원 프로젝트를 수행한 연구실</p></li>
+  </ul>
+</div></section>
+
+<footer class="band sky foot" id="info"><div class="wrap">
+  <h2>지원 정보</h2>
+  <div class="facts">
+    <div><h3>근무 조건</h3><p>B. AX 컨설턴트형 (기획·문제 정의 중심)</p><p>2027.01 ~ 2027.03, 3개월 · 주 5일</p><p>휴학 중으로 학교 병행 없음</p><p>수요일은 재택근무 또는 17시 이전 퇴근 희망 (IMPACS 학회 정기 세션 19시)</p></div>
+    <div><h3>학력 · 자격</h3><p>서울대학교 산업인력개발학과, 음악학과 부전공 · 2028.02 졸업 예정 · GPA 3.7/4.5</p><p>데이터분석 준전문가(ADsP), 2026.08</p><p>특정발전기금(동원) 장학생, 등록금 전액 2회</p></div>
+    <div><h3>도구 · 연락처</h3><p>Python, R(텍스트마이닝), Notion, Slack, Figma, InDesign, 미리캔버스</p><p>wkddodus7777@naver.com</p><p>010-3674-0690</p></div>
+  </div>
+  <p class="sign">장애연 · 2026년 12월</p>
+</div></footer>
+
+<script>
+{
+  const S = [
+    {m:2,  l:1, t:'KOICA 실태조사', d:'2024.03', p:'b', a:'start', go:'more'},
+    {m:11, l:2, t:'오픈랩·현직자 인터뷰', d:'2024.12', p:'b', go:'more'},
+    {m:15, l:2, t:'삼성카드 기업탐방', d:'2025.04', p:'a', go:'cases'},
+    {m:17, l:1, t:'오스트리아 리서치', d:'2025.06', p:'b', go:'more'},
+    {m:18, l:0, t:'Starlight Journey', d:'2025.07', p:'a', big:1, go:'starlight'},
+    {m:23, l:2, t:'새터 공연 총괄', d:'2025.12', p:'b', a:'end', go:'cases'},
+    {m:24, l:1, t:'서울아산병원 HRD', d:'2026.01', p:'a', go:'cases'},
+    {m:24, l:2, t:'삼성인력개발원', d:'2026.01', p:'a', go:'more'},
+    {m:26, l:2, t:'QUILL 아트 디렉터', d:'2026.03', p:'b', a:'start', go:'more'},
+    {m:28, l:1, t:'데이터 분석 과제', d:'2026.03', p:'b', go:'more'},
+    {m:31, l:0, t:'한금원 AI 교안', d:'2026.08', p:'a', go:'more'},
+    {m:32, l:1, t:'IMPACS 산학 2건', d:'2026 하반기', p:'a', go:'cases'}
+  ];
+  const lanes = ['AI 서비스 설계', '문제 구조화·분석', '기획·운영'];
+  const fig = document.getElementById('fig');
+  const svg = document.getElementById('map');
+  const sp = (x, y, r) => `M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`;
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const dust = Array.from({length: 70}, () => [rnd(), rnd(), rnd()]);
+  const draw = () => {
+    const W = svg.clientWidth;
+    const vert = W < 640;
+    const want = vert ? 24 + S.length * 40 + 8 : 400;
+    if (fig.offsetHeight !== want) { fig.style.height = want + 'px'; return; }
+    const H = svg.clientHeight;
+    let pts, out = '';
+    out += dust.map(([a, b, c]) => `<circle cx="${(a * W).toFixed(1)}" cy="${(b * H).toFixed(1)}" r="${(0.6 + c * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.15 + c * 0.3).toFixed(2)}"/>`).join('');
+    if (!vert) {
+      const L = 28, R = 40, T = 64, B = 76, lh = (H - T - B) / 2;
+      const X = m => L + m / 35 * (W - L - R);
+      pts = S.map(o => ({...o, x: X(o.m), y: T + o.l * lh}));
+      out += lanes.map((n, i) => `<line x1="${L}" x2="${W - R + 20}" y1="${T + i * lh}" y2="${T + i * lh}" stroke="#fff" stroke-opacity=".14" stroke-dasharray="2 6"/><text class="lane" x="${L}" y="${T + i * lh - 14}">${n}</text>`).join('');
+      out += [2024, 2025, 2026].map(y => { const x = X((y - 2024) * 12); return `<line x1="${x}" x2="${x}" y1="${H - 26}" y2="${H - 19}" stroke="#fff" stroke-opacity=".5"/><text class="yr" x="${x}" y="${H - 8}" text-anchor="${y === 2024 ? 'start' : 'middle'}">${y}</text>`; }).join('');
+    } else {
+      const order = [...S].sort((a, b) => a.m - b.m || a.l - b.l);
+      pts = order.map((o, i) => ({...o, x: 20 + o.l * 24, y: 32 + i * 40}));
+    }
+    const path = [...pts].sort((a, b) => a.m - b.m || a.l - b.l);
+    out += `<path d="${path.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('')}" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2"/>`;
+    out += pts.map(p => {
+      const r = p.big ? 14 : 7;
+      let lab;
+      if (vert) {
+        lab = `<text x="104" y="${p.y + 5}">${p.t}<tspan class="dt" dx="8">${p.d}</tspan></text>`;
+      } else {
+        const anc = p.a || 'middle';
+        const dx = anc === 'start' ? -4 : anc === 'end' ? 4 : 0;
+        const ly = p.p === 'a' ? p.y - r - 10 : p.y + r + 20;
+        lab = `<text x="${p.x + dx}" y="${ly}" text-anchor="${anc}"${p.big ? ' style="font-weight:700;font-size:16px"' : ''}>${p.t}</text>`;
+      }
+      const glow = p.big ? `<circle class="glow" cx="${p.x}" cy="${p.y}" r="${r + 8}" fill="var(--gold)" opacity=".35"/>` : '';
+      return `<g class="st" tabindex="0" role="link" data-go="${p.go}" aria-label="${p.t}, ${p.d}"><title>${p.t} · ${p.d}</title>${glow}<circle class="hit" cx="${p.x}" cy="${p.y}" r="${r + 9}" fill="transparent"/><path d="${sp(p.x, p.y, r)}" fill="${p.big ? 'var(--gold)' : '#ffe9a8'}"/>${lab}</g>`;
+    }).join('');
+    svg.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+  const jump = g => { const el = document.getElementById(g.dataset.go); if (el) el.scrollIntoView(); };
+  svg.addEventListener('click', e => { const g = e.target.closest('.st'); if (g) jump(g); });
+  svg.addEventListener('keydown', e => { const g = e.target.closest('.st'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); jump(g); } });
+}
+</script>
+</body>
+</html>
